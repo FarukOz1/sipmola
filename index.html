@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SipMola • Su ve mola hatırlatıcısı</title>
+<meta name="description" content="Su takibini ve molalarını vardiyana göre planla. SipMola’yı iPhone’a ücretsiz indir.">
+<meta property="og:image" content="https://farukoz1.github.io/sipmola/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 76% 42%,#124960,transparent 49%),#071522;color:#f4fbff;font:16px system-ui,sans-serif}
+header,main,footer{width:min(1100px,89%);margin:auto;display:flex;align-items:center;justify-content:space-between}
+header{padding:26px 0;font-size:23px;font-weight:750;letter-spacing:-1px}
+header img{width:42px;border-radius:12px;margin-right:11px}
+header div{display:flex;align-items:center}
+a{color:inherit;text-decoration:none}
+header a,footer{font:500 14px system-ui;color:#bdd3df;letter-spacing:0}
+main{min-height:calc(100svh - 180px);padding:28px 0 55px;gap:40px}
+h1{font-size:clamp(44px,6.3vw,84px);line-height:1.04;letter-spacing:-.065em;margin:0}
+span{color:#62def5}
+p{color:#bbd0df;font-size:clamp(17px,1.6vw,21px);line-height:1.55;max-width:440px;margin:25px 0 32px}
+.store{display:inline-flex;align-items:center;gap:13px;background:#63e1f7;color:#052234;border-radius:18px;padding:14px 23px;font-weight:750;font-size:18px}
+.store:hover{background:#b2f5ff}
+.store b{font-size:25px}
+aside{position:relative;width:min(32vw,315px);margin-right:6%;flex:none}
+.phone{border:7px solid #03090e;border-radius:15%/7%;box-shadow:0 0 0 2px #71909b,0 32px 65px #0006;overflow:hidden}
+#screen{display:block;width:100%;aspect-ratio:1170/2532}
+.mascot{position:absolute;bottom:12%;left:-36%;width:55%;filter:drop-shadow(0 15px 20px #001e3580);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.mascot{animation:float 4s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-13px) rotate(-6deg)}}}
+nav{display:flex;justify-content:center;margin-top:18px}
+button{border:0;background:none;color:#adcad8;min-height:44px;font:600 15px system-ui;cursor:pointer;padding:0 15px;border-radius:30px}
+button[aria-pressed=true]{background:#164359;color:#88edff}
+footer{border-top:1px solid #ffffff20;padding:25px 0;flex-wrap:wrap;gap:18px}
+@media(max-width:740px){main{flex-direction:column;text-align:center;padding-top:26px}aside{width:min(68vw,310px);margin:0}p{margin:18px auto 23px}.mascot{left:-22%;width:46%}header{padding:19px 0}footer{justify-content:center}h1{font-size:clamp(38px,10.6vw,61px)}}
+</style>
+<header><div><img src="icon.png" alt="">SipMola</div><a href="mailto:farukoz.dev@gmail.com">Destek ↗</a></header>
+<main>
+<section>
+<h1>Su molan<br><span>sana uysun.</span></h1>
+<p>Gece vardiyasında da masa başında da su içmeyi ve kısa molaları hatırla. SipMola gününü uyandığın saatte başlatır.</p>
+<a class="store" href="https://apps.apple.com/cy/app/sipmola/id6824668841?l=tr">App Store’dan ücretsiz indir <b>↗</b></a>
+<nav aria-label="Uygulama ekranları"><button aria-pressed="true">Su takibi</button><button aria-pressed="false">Su ekle</button></nav>
+</section>
+<aside><div class="phone"><img id="screen" src="home.png" alt="SipMola günlük su takibi"></div><img class="mascot" src="damla_happy.png" alt=""></aside>
+</main>
+<section style="width:min(89%,460px);margin:30px auto 70px;text-align:center">
+<h2>Vardiyan değişince</h2>
+<p>Uyanış ve uyku saatlerini seç. Hatırlatmaların gece yarısını aşan vardiyalarda da planına uysun.</p>
+<img style="width:100%;border-radius:24px" src="shift.png" alt="Vardiya düzeni ve bildirim aralığı ayarları">
+</section>
+<footer>© SipMola <a href="https://farukoz1.github.io/hydromate/privacy.html">Gizlilik</a><a href="https://farukoz1.github.io/hydromate/terms.html">Kullanım koşulları</a></footer>
+<script>
+const phone=document.querySelector('#screen');
+const tabs=document.querySelectorAll('button');
+function show(i){
+  tabs.forEach((tab,n)=>tab.setAttribute('aria-pressed',n===i));
+  phone.src=i?'add.png':'home.png';
+  phone.alt='SipMola '+tabs[i].textContent;
+}
+tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
+let start;
+phone.ontouchstart=e=>start=e.touches[0].clientX;
+phone.ontouchend=e=>{
+  const delta=e.changedTouches[0].clientX-start;
+  if(Math.abs(delta)>45) show(delta<0?1:0);
+};
+</script>
+</html>
